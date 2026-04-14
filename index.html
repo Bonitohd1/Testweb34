@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinh Hoa Cafe Xay - Chào Sếp!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .coffee-gradient {
+            background: linear-gradient(135deg, #4b2c20 0%, #2a1810 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-window {
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 69, 19, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(139, 69, 19, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 69, 19, 0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-coffee text-amber-900 text-3xl"></i>
+                    <span class="text-2xl font-bold text-amber-900 tracking-tight">Sếp's Coffee</span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#home" class="hover:text-amber-700 transition">Trang chủ</a>
+                    <a href="#products" class="hover:text-amber-700 transition">Sản phẩm</a>
+                    <a href="#about" class="hover:text-amber-700 transition">Về chúng tôi</a>
+                    <a href="#contact" class="hover:text-amber-700 transition">Liên hệ</a>
+                </div>
+                <button class="bg-amber-900 text-white px-6 py-2 rounded-full hover:bg-amber-800 transition shadow-lg">
+                    Mua ngay
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 coffee-gradient text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 space-y-8" data-aos="fade-right">
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Hương vị thật <br> <span class="text-amber-400">Từ tâm hồn đất</span>
+                </h1>
+                <p class="text-lg text-stone-300 max-w-lg">
+                    Sếp ơi, mỗi hạt cafe xay của chúng em đều mang hơi thở của vùng cao nguyên, được rang xay thủ công để giữ trọn vẹn sự tinh túy nhất.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#products" class="bg-amber-500 text-stone-900 px-8 py-4 rounded-full font-bold hover:bg-amber-400 transition transform hover:-translate-y-1">
+                        Khám phá ngay
+                    </a>
+                    <button class="border border-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-stone-900 transition">
+                        Xem quy trình
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-12 md:mt-0 relative">
+                <div class="w-80 h-80 md:w-96 md:h-96 bg-amber-500 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-3xl opacity-20"></div>
+                <!-- Placeholder for Image -->
+                <div class="relative z-10 flex justify-center">
+                    <div class="w-64 h-80 bg-stone-200 rounded-2xl rotate-3 flex items-center justify-center text-stone-400 shadow-2xl">
+                        <i class="fas fa-box-open text-6xl"></i>
+                        <span class="absolute bottom-4 font-bold text-stone-600">Gói Cafe Xay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+            <h2 class="text-4xl font-bold text-stone-900 mb-4">Danh Mục Sản Phẩm</h2>
+            <p class="text-stone-500">Những lựa chọn tuyệt vời nhất dành riêng cho sếp</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Product Card 1 -->
+            <div class="group bg-stone-50 rounded-3xl p-6 transition hover:shadow-2xl border border-stone-100">
+                <div class="h-64 bg-stone-200 rounded-2xl mb-6 overflow-hidden flex items-center justify-center">
+                     <i class="fas fa-leaf text-amber-800 text-5xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Arabica Cầu Đất</h3>
+                <p class="text-stone-500 mb-4">Vị chua thanh, hương thơm nồng nàn quyến rũ.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-2xl font-bold text-amber-900">150.000đ</span>
+                    <button class="bg-stone-900 text-white p-3 rounded-xl hover:bg-amber-900 transition">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="group bg-stone-50 rounded-3xl p-6 transition hover:shadow-2xl border border-stone-100 scale-105 shadow-xl relative">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-amber-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                    BÁN CHẠY
+                </div>
+                <div class="h-64 bg-stone-200 rounded-2xl mb-6 overflow-hidden flex items-center justify-center">
+                     <i class="fas fa-fire text-amber-800 text-5xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Robusta Đắk Lắk</h3>
+                <p class="text-stone-500 mb-4">Đậm đà, mạnh mẽ, chuẩn gu cà phê Việt.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-2xl font-bold text-amber-900">120.000đ</span>
+                    <button class="bg-stone-900 text-white p-3 rounded-xl hover:bg-amber-900 transition">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="group bg-stone-50 rounded-3xl p-6 transition hover:shadow-2xl border border-stone-100">
+                <div class="h-64 bg-stone-200 rounded-2xl mb-6 overflow-hidden flex items-center justify-center">
+                     <i class="fas fa-magic text-amber-800 text-5xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Signature Blend</h3>
+                <p class="text-stone-500 mb-4">Sự kết hợp hoàn hảo giữa Arabica và Robusta.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-2xl font-bold text-amber-900">180.000đ</span>
+                    <button class="bg-stone-900 text-white p-3 rounded-xl hover:bg-amber-900 transition">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center items-center space-x-2 mb-6">
+                <i class="fas fa-coffee text-amber-500 text-2xl"></i>
+                <span class="text-xl font-bold text-white">Sếp's Coffee</span>
+            </div>
+            <p class="mb-6">Cảm ơn sếp đã tin tưởng lựa chọn chúng em!</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="mt-8 pt-8 border-t border-stone-800 text-sm">
+                &copy; 2024 Sếp's Coffee. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot UI -->
+    <div class="fixed bottom-6 right-6 z-[100]">
+        <!-- Chat Toggle Button -->
+        <button id="chatToggle" class="bg-amber-900 text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center hover:bg-amber-800 transition pulse-animation">
+            <i class="fas fa-comment-dots text-2xl"></i>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chatWindow" class="chat-window absolute bottom-20 right-0 w-80 md:w-96 h-[500px] glass-effect rounded-3xl shadow-2xl flex-col border border-stone-200 overflow-hidden">
+            <!-- Header -->
+            <div class="bg-amber-900 p-4 text-white flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot text-amber-900"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">Trợ lý Cafe</p>
+                        <p class="text-xs text-stone-300">Đang trực tuyến</p>
+                    </div>
+                </div>
+                <button id="closeChat" class="text-white hover:text-stone-300"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-stone-50">
+                <div class="flex items-start">
+                    <div class="bg-stone-200 p-3 rounded-2xl rounded-tl-none text-sm max-w-[80%]">
+                        Dạ em chào sếp ạ! Sếp đang tìm loại cafe xay như thế nào để em tư vấn cho sếp nè?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 bg-white border-t border-stone-100 flex items-center space-x-2">
+                <input id="chatInput" type="text" placeholder="Hỏi em bất cứ điều gì..." class="flex-1 bg-stone-100 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <button id="sendMessage" class="bg-amber-900 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-amber-800">
+                    <i class="fas fa-paper-plane text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+        const sendMessage = document.getElementById('sendMessage');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatToggle.addEventListener('click', () => {
+            chatWindow.classList.toggle('active');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        const addMessage = (text, isUser = false) => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = isUser ? 'flex items-end justify-end' : 'flex items-start';
+            
+            const content = `
+                <div class="${isUser ? 'bg-amber-900 text-white rounded-tr-none' : 'bg-stone-200 text-stone-800 rounded-tl-none'} p-3 rounded-2xl text-sm max-w-[80%] shadow-sm">
+                    ${text}
+                </div>
+            `;
+            
+            messageDiv.innerHTML = content;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        const handleChat = () => {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            addMessage(text, true);
+            chatInput.value = '';
+
+            // Simulate "Typing"
+            setTimeout(() => {
+                let response = "Dạ sếp ơi, sếp đợi em xíu nhé, em đang kiểm tra kho ạ!";
+                
+                const lowerText = text.toLowerCase();
+                if (lowerText.includes("arabica")) {
+                    response = "Dạ Arabica bên em là hàng Cầu Đất, vị chua thanh sếp uống vào buổi sáng là cực kỳ tỉnh táo luôn đó ạ!";
+                } else if (lowerText.includes("giá") || lowerText.includes("bao nhiêu")) {
+                    response = "Dạ cafe bên em giá chỉ từ 120k thôi ạ, sếp lấy combo 3 gói em miễn phí ship cho sếp luôn nha!";
+                } else if (lowerText.includes("robusta")) {
+                    response = "Robusta của em đậm đà lắm sếp ơi, dành cho sếp nào thích 'đô' mạnh nha!";
+                }
+
+                addMessage(response);
+            }, 1000);
+        };
+
+        sendMessage.addEventListener('click', handleChat);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChat();
+        });
+    </script>
+</body>
+</html>
